@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ubb-orar-mcp"
+version = "0.1.0"
+description = "Read-only MCP tools for the UBB FMI timetable, rooms, and academic calendar"
+readme = "docs/MCP.md"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.26,<2", "httpx>=0.28,<1"]
+
+[project.scripts]
+ubb-orar-mcp = "ubb_orar_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

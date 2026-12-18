@@ -163,3 +163,12 @@ clients should default such entries to visible until a successful version 2 refr
 This repository is intended to serve as the public backend for the UBB FMI app.
 
 For external contributions, prefer focused changes with tests and schema compatibility preserved.
+
+## Query from ChatGPT and other agents
+
+A read-only **UBB Orar MCP server** exposes catalog discovery, filtered timetables,
+room lookups, and the academic calendar. Matching **Agent Skills** teach agents how
+to handle teaching weeks, subgroups, local dates, and source freshness.
+
+See **[MCP setup and universal install commands](./docs/MCP.md)** for `add-mcp` and
+`skills` installation, local stdio use, and remote HTTP hosting for ChatGPT.
