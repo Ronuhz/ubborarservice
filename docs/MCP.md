@@ -5,7 +5,24 @@ The read-only MCP server discovers programs and groups, queries recurring timeta
 looks up room addresses, and reads the academic calendar from the same public feeds as the app.
 No API key or scraping pipeline is needed. Python 3.11+ is required; Node.js is used only by the universal installers.
 
-## Install with universal CLIs
+## Hosted MCP endpoint
+
+```text
+https://ubb-orar-mcp.onrender.com/mcp
+```
+
+In ChatGPT's custom MCP connector settings, use this URL with no authentication.
+For supported coding agents, connect to the hosted service with the universal installer:
+
+```bash
+npx -y add-mcp https://ubb-orar-mcp.onrender.com/mcp --transport http --name ubb-orar --agent codex --global --yes
+```
+
+This runs on Render's free plan in Frankfurt. The instance can sleep when idle;
+retry the first request if waking it takes longer than your client's timeout.
+The server exposes public, read-only data. It does not send reminders or process events.
+
+## Run locally with universal CLIs
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first, then:
 
@@ -61,7 +78,7 @@ the configuration. Choose a branch containing the MCP package and `render.yaml`
 (the feature branch works before merge). Automatic deploys are disabled; deploy
 reviewed revisions explicitly. No secrets or API keys are needed by the service.
 
-After deployment, the client connection URL is `https://<service>.onrender.com/mcp`.
+The deployed client connection URL is `https://ubb-orar-mcp.onrender.com/mcp`.
 The free instance can sleep when idle, so the first connection may need a retry
 while it wakes. Continuous reminders or event processing need a separate scheduler.
 

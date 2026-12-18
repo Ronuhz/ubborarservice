@@ -170,5 +170,8 @@ A read-only **UBB Orar MCP server** exposes catalog discovery, filtered timetabl
 room lookups, and the academic calendar. Matching **Agent Skills** teach agents how
 to handle teaching weeks, subgroups, local dates, and source freshness.
 
+Connect to **`https://ubb-orar-mcp.onrender.com/mcp`** (no authentication).
+The free host may take a moment to wake after inactivity.
+
 See **[MCP setup and universal install commands](./docs/MCP.md)** for `add-mcp` and
 `skills` installation, local stdio use, and remote HTTP hosting for ChatGPT.
