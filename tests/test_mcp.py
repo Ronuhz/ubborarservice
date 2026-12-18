@@ -101,6 +101,10 @@ class FeedTests(unittest.IsolatedAsyncioTestCase):
         headers = {"Accept": "application/json, text/event-stream"}
         async with server.session_manager.run():
             async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://localhost", headers=headers) as client:
+                health = await client.get("/healthz")
+                self.assertEqual(health.status_code, 200)
+                self.assertEqual(health.json(), {"status": "ok"})
+                self.assertEqual(self.calls, [])
                 initialized = await client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
                     "protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "test", "version": "1"}}})
                 self.assertEqual(initialized.status_code, 200)

@@ -7,6 +7,8 @@ from typing import Annotated, Any, Literal
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import BaseModel, Field
+from starlette.requests import Request
+from starlette.responses import JSONResponse
 
 from .client import DEFAULT_BASE_URL, FeedClient
 
@@ -72,6 +74,11 @@ def create_server(client=None, *, host="127.0.0.1", port=3000, allowed_hosts=(),
     def guide() -> str:
         """How to interpret UBB FMI timetable results."""
         return INSTRUCTIONS
+
+    @mcp.custom_route("/healthz", methods=["GET"])
+    async def health(request: Request) -> JSONResponse:
+        """Liveness only: never fetch upstream feeds or wake a scrape pipeline."""
+        return JSONResponse({"status": "ok"})
 
     return mcp
 

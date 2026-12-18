@@ -49,6 +49,22 @@ as needed; preserve the MCP SDK's DNS-rebinding protections. Configure the rever
 proxy and `--allowed-host` / `--allowed-origin` for the specific deployment. HTTP is stateless and returns JSON, so no sticky sessions are required. Never treat a Cloud
 workspace preview URL as a permanent public MCP deployment.
 
+## Render free deployment
+
+The checked-in `render.yaml` provisions one Python web service on the **free**
+plan, with no paid databases or disks. It installs this package, starts HTTP MCP
+on Render's assigned port, and allows only the Render hostname/origin plus loopback.
+`GET /healthz` reports process liveness without fetching upstream feeds.
+
+Connect the repository in Render and use **New → Blueprint** to review and deploy
+the configuration. Choose a branch containing the MCP package and `render.yaml`
+(the feature branch works before merge). Automatic deploys are disabled; deploy
+reviewed revisions explicitly. No secrets or API keys are needed by the service.
+
+After deployment, the client connection URL is `https://<service>.onrender.com/mcp`.
+The free instance can sleep when idle, so the first connection may need a retry
+while it wakes. Continuous reminders or event processing need a separate scheduler.
+
 ## Tools
 
 | Tool | Purpose | Optional filters |
