@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: ubb-orar-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: >-
+      ubb-orar-mcp --transport streamable-http --host 0.0.0.0 --port "$PORT"
+      --allowed-host "$RENDER_EXTERNAL_HOSTNAME" --allowed-origin "$RENDER_EXTERNAL_URL"
+    healthCheckPath: /healthz
+    autoDeploy: false
